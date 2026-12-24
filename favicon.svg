@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- GymSlip favicon — Copyright (c) 2026 Sarfarazahmad, MIT License -->
+  <rect width="64" height="64" rx="15" fill="#0B0F19"/>
+  <path d="M21 14h22v36l-4.2-2.8L34 50l-2-2.4-2 2.4-4.8-2.8L21 50z" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round"/>
+  <path d="M26 24h12M26 31h12M26 38h7" fill="none" stroke="#2B7FFF" stroke-width="3.2" stroke-linecap="round"/>
+</svg>

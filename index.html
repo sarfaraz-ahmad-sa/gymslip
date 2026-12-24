@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GymSlip — Free Gym Fee Slip &amp; Receipt Generator</title>
+<meta name="description" content="Create a professional gym fee slip or payment receipt in seconds. 100% free, no signup, works offline in your browser. Print or save as PDF. A free tool by Sarfarazahmad.">
+<meta name="author" content="Sarfarazahmad">
+<meta name="theme-color" content="#0B0F19">
+<link rel="canonical" href="https://sarfaraz-ahmad-sa.github.io/gymslip/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GymSlip">
+<meta property="og:url" content="https://sarfaraz-ahmad-sa.github.io/gymslip/">
+<meta property="og:title" content="GymSlip — Free Gym Fee Slip &amp; Receipt Generator">
+<meta property="og:description" content="Professional gym receipts in seconds. Free, no signup, works offline, print or save as PDF.">
+<meta property="og:image" content="https://sarfaraz-ahmad-sa.github.io/gymslip/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GymSlip — Free Gym Fee Slip &amp; Receipt Generator">
+<meta name="twitter:description" content="Professional gym receipts in seconds. Free, no signup, works offline.">
+<meta name="twitter:image" content="https://sarfaraz-ahmad-sa.github.io/gymslip/og-card.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "GymSlip",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any (runs in the browser)",
+  "description": "Free gym fee slip and receipt generator. Create, print or save professional gym receipts as PDF. No signup, works offline.",
+  "url": "https://sarfaraz-ahmad-sa.github.io/gymslip/",
+  "codeRepository": "https://github.com/sarfaraz-ahmad-sa/gymslip",
+  "license": "https://opensource.org/license/mit",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Person", "name": "Sarfarazahmad", "url": "https://github.com/sarfaraz-ahmad-sa" }
+}
+</script>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<style>
+:root{
+  --bg:#F5F6F8; --surface:#FFFFFF; --ink:#0B0F19; --ink-2:#334155; --muted:#64748B; --faint:#94A3B8;
+  --line:#E2E8F0; --line-2:#CBD5E1; --inset:#F1F5F9;
+  --blue:#2B7FFF; --blue-dark:#1D6BF0; --blue-soft:#EAF3FF; --green:#059669; --green-soft:#ECFDF5;
+  --red:#DC2626; --red-soft:#FEF2F2; --amber:#D97706; --amber-soft:#FFFBEB;
+  --r:16px; --r-sm:11px; --sh:0 1px 2px rgba(15,23,42,.05),0 1px 3px rgba(15,23,42,.05);
+  --sh-lg:0 24px 60px -22px rgba(15,23,42,.30),0 10px 24px -14px rgba(15,23,42,.18);
+  --font:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+img{max-width:100%}
+.wrap{width:min(1280px,calc(100% - 32px));margin:0 auto}
+/* header */
+.topbar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:20px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:750;letter-spacing:-.025em;font-size:19px}
+.logo .mark{width:34px;height:34px;border-radius:10px;background:var(--ink);display:grid;place-items:center;flex:0 0 auto;box-shadow:var(--sh)}
+.logo .mark svg{width:20px;height:20px;color:#fff}
+.logo em{font-style:normal;color:var(--blue)}
+.logo small{font-size:11px;font-weight:500;color:var(--muted);letter-spacing:.01em;margin-left:2px}
+.nav .links{display:flex;gap:4px;margin-left:auto;align-items:center}
+.nav .links a{padding:7px 11px;border-radius:9px;text-decoration:none;font-size:13.5px;font-weight:550;color:var(--ink-2)}
+.nav .links a:hover{background:var(--inset);color:var(--ink)}
+.nav .links a.ghost{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line-2);background:var(--surface);box-shadow:var(--sh);margin-left:6px}
+@media(max-width:640px){.nav .links a:not(.primary){display:none}.logo small{display:none}}
+/* hero */
+.hero{padding:46px 0 8px;text-align:center}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:12.5px;font-weight:600;color:var(--ink-2);box-shadow:var(--sh)}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px var(--green-soft)}
+.hero h1{font-size:clamp(34px,5vw,56px);line-height:1.06;letter-spacing:-.04em;font-weight:760;margin:18px auto 14px;max-width:850px}
+.hero h1 span{color:var(--blue)}
+.hero p{font-size:clamp(15.5px,1.6vw,18px);color:var(--muted);max-width:690px;margin:0 auto}
+.hero .cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.features{display:flex;gap:8px 22px;justify-content:center;flex-wrap:wrap;margin-top:22px;color:var(--muted);font-size:12.5px;font-weight:500}
+.features span{display:inline-flex;align-items:center;gap:6px}
+.features svg{width:15px;height:15px;color:var(--green)}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:11px;padding:10px 16px;font-size:13.5px;font-weight:650;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:transform .15s ease,background .15s ease,box-shadow .15s ease,border-color .15s ease;white-space:nowrap}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--blue);color:#fff;box-shadow:0 8px 20px -8px rgba(43,127,255,.65)}
+.btn.primary:hover{background:var(--blue-dark)}
+.btn.dark{background:var(--ink);color:#fff;box-shadow:var(--sh)}
+.btn.dark:hover{background:#1E293B}
+.btn.ghost{background:var(--surface);border-color:var(--line-2);color:var(--ink);box-shadow:var(--sh)}
+.btn.ghost:hover{background:var(--inset)}
+.btn.small{padding:7px 11px;font-size:12.5px;font-weight:600;border-radius:9px}
+.btn svg{width:16px;height:16px;flex:0 0 auto}
+/* generator layout */
+.generator{padding:34px 0 30px;display:grid;grid-template-columns:minmax(340px,460px) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:1060px){.generator{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+.form-panel{padding:20px 18px 8px}
+.panel-head{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.panel-head h2{margin:0;font-size:18px;letter-spacing:-.02em;font-weight:720}
+.panel-head .step{width:26px;height:26px;border-radius:8px;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;font-size:12px;font-weight:750;flex:0 0 auto}
+.panel-head .tools{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.group{padding:16px 0 14px;border-top:1px solid var(--line);margin-top:12px}
+.group:first-of-type{border-top:0;margin-top:0}
+.group h3{margin:0 0 12px;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:750;display:flex;align-items:center;gap:7px}
+.group h3 svg{width:14px;height:14px;color:var(--blue)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px 12px}
+.grid .full{grid-column:1/-1}
+@media(max-width:460px){.grid{grid-template-columns:1fr}.grid .full{grid-column:auto}}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field label{font-size:12px;font-weight:600;color:var(--ink-2);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.field label small{font-weight:500;color:var(--faint);font-size:11px}
+.field input[type=text],.field input[type=date],.field input[type=number],.field input[type=email],.field input[type=url],.field select,.field textarea{width:100%;border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 10px;font-size:13.5px;color:var(--ink);outline:none;transition:border-color .15s ease,box-shadow .15s ease;appearance:none}
+.field textarea{resize:vertical;min-height:62px;line-height:1.45}
+.field input:hover,.field select:hover,.field textarea:hover{border-color:var(--line-2)}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(43,127,255,.16)}
+.field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:28px}
+.field .hint{font-size:11px;color:var(--faint);font-weight:500}
+.status-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;background:var(--green)}
+/* preview panel */
+.preview-panel{position:sticky;top:82px;min-width:0}
+@media(max-width:1060px){.preview-panel{position:static}}
+.preview-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;padding:0 2px}
+.preview-toolbar .label{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:650;color:var(--ink-2);letter-spacing:.01em}
+.preview-toolbar .label i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px var(--green-soft)}
+.preview-toolbar .spacer{margin-left:auto}
+.preview-toolbar .btns{display:flex;gap:8px;flex-wrap:wrap}
+.paper-shell{overflow:auto;background:#E9EDF3;border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:inset 0 1px 4px rgba(15,23,42,.05)}
+@media(max-width:620px){.paper-shell{padding:12px;border-radius:14px}}
+/* ================= PRINT RECEIPT ================= */
+.paper{
+  --accent:#2B7FFF; --accent-ink:#0B0F19;
+  position:relative;width:100%;max-width:794px;margin:0 auto;background:#fff;color:#0F172A;
+  border-radius:3px;box-shadow:0 18px 50px -18px rgba(15,23,42,.42),0 4px 14px -6px rgba(15,23,42,.16);
+  padding:42px 46px 30px;font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  font-size:13px;line-height:1.45;overflow:hidden;
+}
+.paper.accent-blue{--accent:#2B7FFF}
+.paper.accent-teal{--accent:#0D9488}
+.paper.accent-violet{--accent:#7C3AED}
+.paper.accent-amber{--accent:#D97706}
+.paper:before{content:"";position:absolute;left:0;top:0;right:0;height:7px;background:var(--accent)}
+.p-top{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:22px}
+.p-brand{display:flex;gap:13px;align-items:flex-start;min-width:0}
+.p-logo{width:52px;height:52px;border-radius:14px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:780;letter-spacing:-.04em;flex:0 0 auto;box-shadow:0 8px 18px -8px rgba(15,23,42,.35)}
+.p-gymname{margin:0;font-size:23px;line-height:1.15;letter-spacing:-.03em;font-weight:760;color:#0B0F19;overflow-wrap:anywhere}
+.p-tagline{font-size:11.5px;color:#64748B;font-weight:550;margin-top:3px;letter-spacing:.01em;overflow-wrap:anywhere}
+.p-contact{font-size:10.8px;color:#64748B;margin-top:6px;line-height:1.5;overflow-wrap:anywhere}
+.p-contact span{white-space:nowrap}
+.p-contact .sep{color:#CBD5E1;margin:0 4px}
+.p-title{text-align:right;flex:0 0 auto}
+.p-title .kind{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#64748B;font-weight:750;margin-bottom:6px}
+.p-status{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:4px 12px;font-size:11px;font-weight:780;letter-spacing:.05em;border:1px solid}
+.p-status.paid{background:#ECFDF5;color:#047857;border-color:#A7F3D0}
+.p-status.partial{background:#FFFBEB;color:#B45309;border-color:#FDE68A}
+.p-status.unpaid{background:#FEF2F2;color:#B91C1C;border-color:#FECACA}
+.p-status:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.p-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid #E2E8F0;border-radius:11px;margin-bottom:18px;overflow:hidden}
+.p-meta div{padding:10px 12px;border-right:1px solid #E2E8F0;min-width:0}
+.p-meta div:last-child{border-right:0}
+.p-meta small{display:block;font-size:9px;letter-spacing:.11em;text-transform:uppercase;color:#94A3B8;font-weight:700;margin-bottom:3px}
+.p-meta strong{font-size:12px;font-weight:650;color:#0F172A;overflow-wrap:anywhere}
+.p-parties{display:grid;grid-template-columns:1.05fr .95fr;gap:12px;margin-bottom:18px}
+.p-box{border:1px solid #E2E8F0;border-radius:11px;padding:11px 13px;min-width:0}
+.p-box h4{margin:0 0 6px;font-size:9px;letter-spacing:.11em;text-transform:uppercase;color:#94A3B8;font-weight:750}
+.p-box .name{font-size:15px;font-weight:700;letter-spacing:-.015em;color:#0B0F19;overflow-wrap:anywhere}
+.p-box .sub{font-size:11px;color:#64748B;margin-top:2px;overflow-wrap:anywhere}
+.p-box .rows{display:grid;gap:4px;margin-top:1px}
+.p-box .row{display:flex;justify-content:space-between;gap:12px;font-size:11.5px}
+.p-box .row span{color:#64748B}
+.p-box .row strong{color:#0F172A;font-weight:600;text-align:right;overflow-wrap:anywhere}
+table.p-items{width:100%;border-collapse:collapse;margin-bottom:12px}
+table.p-items th{font-size:9px;letter-spacing:.11em;text-transform:uppercase;color:#64748B;font-weight:750;text-align:left;padding:0 0 7px;border-bottom:1.5px solid #0B0F19}
+table.p-items th.num,table.p-items td.num{text-align:right;white-space:nowrap}
+table.p-items td{padding:8px 0;border-bottom:1px solid #E2E8F0;font-size:12.5px;vertical-align:top}
+table.p-items td.desc{font-weight:550;color:#1E293B;padding-right:16px}
+table.p-items td.num{font-weight:600;color:#0F172A;font-variant-numeric:tabular-nums}
+.p-totals-wrap{display:flex;justify-content:space-between;gap:22px;align-items:flex-start;margin-bottom:14px}
+.p-words{flex:1 1 auto;min-width:0;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:9px 12px;margin-top:4px}
+.p-words small{display:block;font-size:9px;letter-spacing:.11em;text-transform:uppercase;color:#94A3B8;font-weight:700;margin-bottom:2px}
+.p-words span{font-size:11.5px;font-weight:600;color:#334155;line-height:1.45;overflow-wrap:anywhere}
+.p-totals{flex:0 0 252px;max-width:100%}
+.p-trow{display:flex;justify-content:space-between;gap:16px;padding:4px 0;font-size:12px}
+.p-trow span{color:#64748B}
+.p-trow strong{font-weight:600;font-variant-numeric:tabular-nums;color:#0F172A}
+.p-trow.discount strong{color:#059669}
+.p-trow.grand{margin-top:6px;padding:9px 11px;border-radius:9px;background:#0B0F19;color:#fff;align-items:center}
+.p-trow.grand span{color:#CBD5E1;font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+.p-trow.grand strong{color:#fff;font-size:17px;font-weight:750;letter-spacing:-.02em}
+.p-trow.balance{margin-top:2px;padding:5px 0 0;border-top:1px dashed #CBD5E1}
+.p-trow.balance.due strong{color:#DC2626}
+.p-trow.balance.clear strong{color:#059669}
+.p-bottom{display:flex;justify-content:space-between;gap:26px;align-items:flex-end;margin-top:6px;padding-top:4px}
+.p-notes{flex:1 1 auto;min-width:0}
+.p-notes small{display:block;font-size:9px;letter-spacing:.11em;text-transform:uppercase;color:#94A3B8;font-weight:700;margin-bottom:3px}
+.p-notes p{margin:0;font-size:11px;color:#475569;line-height:1.55;white-space:pre-line;overflow-wrap:anywhere}
+.p-sign{flex:0 0 160px;text-align:center}
+.p-sign .line{height:1px;background:#94A3B8;margin:0 0 6px}
+.p-sign span{font-size:10px;color:#64748B;font-weight:550}
+.p-terms{margin-top:16px;padding-top:10px;border-top:1px solid #E2E8F0;font-size:10px;color:#64748B;line-height:1.55;white-space:pre-line;overflow-wrap:anywhere}
+.p-terms strong{color:#475569;font-weight:700}
+.p-footer{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-top:16px;padding-top:10px;border-top:1px solid #E2E8F0;font-size:9.5px;color:#94A3B8}
+.p-footer .credit strong{color:#64748B;font-weight:650}
+@media(max-width:720px){
+  .paper{padding:30px 24px 24px;font-size:12px}
+  .p-top{flex-direction:column}
+  .p-title{text-align:left}
+  .p-meta{grid-template-columns:1fr 1fr}
+  .p-meta div:nth-child(2n){border-right:0}
+  .p-meta div:nth-child(-n+2){border-bottom:1px solid #E2E8F0}
+  .p-parties{grid-template-columns:1fr}
+  .p-totals-wrap{flex-direction:column-reverse}
+  .p-totals{flex:0 0 auto;width:100%}
+  .p-bottom{flex-direction:column;align-items:stretch}
+  .p-sign{flex:0 0 auto;width:170px;align-self:flex-end;margin-top:10px}
+  .p-footer{flex-direction:column;align-items:flex-start;gap:4px}
+}
+/* info sections */
+.info{padding:26px 0 0}
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:800px){.steps3{grid-template-columns:1fr}}
+.stepcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--sh)}
+.stepcard .num{width:32px;height:32px;border-radius:9px;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;font-weight:750;font-size:13px;margin-bottom:12px}
+.stepcard h3{margin:0 0 6px;font-size:15px;font-weight:680;letter-spacing:-.01em}
+.stepcard p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.55}
+.tips{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;margin-top:14px}
+@media(max-width:800px){.tips{grid-template-columns:1fr}}
+.tipbox{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--sh)}
+.tipbox h3{margin:0 0 10px;font-size:15px;font-weight:680;letter-spacing:-.01em}
+.tipbox ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.tipbox li{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;color:var(--ink-2)}
+.tipbox li svg{width:16px;height:16px;color:var(--green);flex:0 0 auto;margin-top:2px}
+.tipbox p{margin:0 0 10px;font-size:13.5px;color:var(--muted)}
+.tipbox .btn{margin-top:4px}
+/* footer */
+footer{margin-top:44px;border-top:1px solid var(--line);background:var(--surface);padding:26px 0 34px;color:var(--muted);font-size:13px}
+footer .row{display:flex;gap:16px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+footer .brandline{display:flex;align-items:center;gap:9px;color:var(--ink-2);font-weight:600}
+footer .brandline .mark{width:24px;height:24px;border-radius:7px;background:var(--ink);display:grid;place-items:center}
+footer .brandline .mark svg{width:14px;height:14px;color:#fff}
+footer a{color:var(--ink-2);text-decoration:none;font-weight:550}
+footer a:hover{text-decoration:underline}
+footer .small{font-size:12px;color:var(--muted);margin-top:12px;line-height:1.6}
+footer .small strong{color:var(--ink-2)}
+/* toast */
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:11px;font-size:13px;font-weight:550;box-shadow:var(--sh-lg);opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:60}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+/* ================= PRINT ================= */
+@page{size:A4;margin:10mm}
+@media print{
+  html,body{background:#fff !important}
+  body *{visibility:hidden !important}
+  #paper,#paper *{visibility:visible !important}
+  .paper{position:absolute;left:0;top:0;margin:0 !important;width:100% !important;max-width:none !important;box-shadow:none !important;border-radius:0 !important;padding:0 !important;font-size:12px}
+  .paper:before{display:none}
+  .topbar,.hero,.form-panel,.preview-toolbar,.info,footer,.toast{display:none !important}
+  .paper-shell{overflow:visible !important;background:transparent !important;border:0 !important;padding:0 !important;box-shadow:none !important}
+  .preview-panel{position:static !important}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none !important}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap nav">
+    <a class="logo" href="#">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-2.4-1.6L13.2 21 12 19.6 10.8 21 8.4 19.4 6 21z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>
+      </span>
+      <span>Gym<em>Slip</em></span>
+      <small>by Sarfarazahmad</small>
+    </a>
+    <nav class="links" aria-label="Main">
+      <a href="#generator">Generator</a>
+      <a href="#how">How it works</a>
+      <a href="#tips">Tips</a>
+      <a class="primary ghost" href="https://github.com/sarfaraz-ahmad-sa/gymslip" target="_blank" rel="noopener" aria-label="View source on GitHub">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2.17c-3.2.7-3.88-1.36-3.88-1.36-.53-1.33-1.29-1.69-1.29-1.69-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.03 1.78 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.07.78 2.15v3.2c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+        <span>GitHub</span>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <span class="pill"><i></i> Free forever · No signup · Works offline</span>
+    <h1>Gym fee slips &amp; receipts,<br><span>ready in seconds.</span></h1>
+    <p>Fill in the member and payment details on the left — watch a polished, print-ready receipt build itself on the right. Then print it or save it as a PDF.</p>
+    <div class="cta">
+      <a class="btn primary" href="#generator">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        Create a receipt
+      </a>
+      <button class="btn ghost" type="button" id="ctaPrint">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
+        Print / Save PDF
+      </button>
+    </div>
+    <div class="features" aria-label="Features">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> No account needed</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Everything stays in your browser</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Print, PDF or share</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Works on phone &amp; desktop</span>
+    </div>
+  </section>
+
+  <section class="wrap generator" id="generator">
+
+    <!-- ================= FORM ================= -->
+    <div class="panel form-panel">
+      <div class="panel-head">
+        <span class="step">1</span>
+        <h2>Receipt details</h2>
+        <div class="tools">
+          <button class="btn ghost small" type="button" id="sampleBtn">Load sample</button>
+          <button class="btn ghost small" type="button" id="clearBtn">Clear</button>
+        </div>
+      </div>
+
+      <div class="group">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-4h6v4"/></svg> Gym details</h3>
+        <div class="grid">
+          <div class="field full"><label for="gymName">Gym / studio name</label><input type="text" id="gymName" placeholder="e.g. PowerHouse Fitness" autocomplete="organization"></div>
+          <div class="field"><label for="gymPhone">Phone</label><input type="text" id="gymPhone" placeholder="+92 300 1234567" autocomplete="tel"></div>
+          <div class="field"><label for="gymEmail">Email <small>optional</small></label><input type="email" id="gymEmail" placeholder="hello@powerhouse.pk"></div>
+          <div class="field full"><label for="gymAddress">Address</label><input type="text" id="gymAddress" placeholder="Shop 4, Main Boulevard, Gulberg, Lahore"></div>
+          <div class="field full"><label for="gymTagline">Tagline / branch <small>optional</small></label><input type="text" id="gymTagline" placeholder="Train hard. Stay consistent."></div>
+          <div class="field"><label for="gymReg">Reg No. / NTN <small>optional</small></label><input type="text" id="gymReg" placeholder="NTN 1234567-8"></div>
+          <div class="field"><label for="currency">Currency symbol</label><input type="text" id="currency" value="Rs" maxlength="4" placeholder="Rs"></div>
+        </div>
+      </div>
+
+      <div class="group">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-2.4-1.6L13.2 21 12 19.6 10.8 21 8.4 19.4 6 21z"/><path d="M9 8h6M9 12h4"/></svg> Receipt</h3>
+        <div class="grid">
+          <div class="field"><label for="receiptNo">Receipt number</label><input type="text" id="receiptNo" placeholder="GS-0001"></div>
+          <div class="field"><label for="issueDate">Issue date</label><input type="date" id="issueDate"></div>
+          <div class="field"><label for="dueDate">Next due date <small>optional</small></label><input type="date" id="dueDate"></div>
+          <div class="field"><label for="paymentStatus">Status</label>
+            <select id="paymentStatus">
+              <option value="paid">Paid in full</option>
+              <option value="partial">Partially paid</option>
+              <option value="unpaid">Unpaid / invoice</option>
+            </select>
+          </div>
+          <div class="field full"><label for="paymentMethod">Payment method</label>
+            <select id="paymentMethod">
+              <option>Cash</option>
+              <option>Bank transfer</option>
+              <option>Easypaisa / JazzCash</option>
+              <option>Card</option>
+              <option>Cheque</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="group">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> Member</h3>
+        <div class="grid">
+          <div class="field full"><label for="memberName">Member name</label><input type="text" id="memberName" placeholder="Full name"></div>
+          <div class="field"><label for="memberId">Member ID <small>optional</small></label><input type="text" id="memberId" placeholder="M-014"></div>
+          <div class="field"><label for="memberPhone">Phone <small>optional</small></label><input type="text" id="memberPhone" placeholder="+92 300 7654321"></div>
+          <div class="field"><label for="memberPlan">Membership plan</label><input type="text" id="memberPlan" list="planList" placeholder="Monthly">
+            <datalist id="planList"><option value="Daily"><option value="Weekly"><option value="Monthly"><option value="Quarterly"><option value="Half-yearly"><option value="Annual"><option value="Personal training"><option value="Student"></datalist>
+          </div>
+          <div class="field"><label for="trainerName">Trainer / coach <small>optional</small></label><input type="text" id="trainerName" placeholder="Assigned trainer"></div>
+          <div class="field"><label for="joinDate">Member since <small>optional</small></label><input type="date" id="joinDate"></div>
+          <div class="field"><label for="period">Billing period <small>optional</small></label><input type="text" id="period" placeholder="24 Dec 2026 – 23 Jan 2027"></div>
+        </div>
+      </div>
+
+      <div class="group">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg> Amounts</h3>
+        <div class="grid">
+          <div class="field"><label for="feeAmount">Membership fee</label><input type="number" id="feeAmount" min="0" step="0.01" inputmode="decimal" placeholder="0"></div>
+          <div class="field"><label for="discountAmount">Discount <small>deducted</small></label><input type="number" id="discountAmount" min="0" step="0.01" inputmode="decimal" placeholder="0"></div>
+          <div class="field"><label for="admissionFee">Admission fee <small>optional</small></label><input type="number" id="admissionFee" min="0" step="0.01" inputmode="decimal" placeholder="0"></div>
+          <div class="field"><label for="ptFee">Personal training <small>optional</small></label><input type="number" id="ptFee" min="0" step="0.01" inputmode="decimal" placeholder="0"></div>
+          <div class="field"><label for="otherLabel">Other charge label</label><input type="text" id="otherLabel" placeholder="Locker / registration etc."></div>
+          <div class="field"><label for="otherAmount">Other charge amount</label><input type="number" id="otherAmount" min="0" step="0.01" inputmode="decimal" placeholder="0"></div>
+          <div class="field full"><label for="amountPaid">Amount paid now <small>leave blank for full amount</small></label><input type="number" id="amountPaid" min="0" step="0.01" inputmode="decimal" placeholder="Auto: full amount"></div>
+        </div>
+      </div>
+
+      <div class="group">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 12h16M4 19h10"/></svg> Notes &amp; terms</h3>
+        <div class="grid">
+          <div class="field full"><label for="notes">Note to member <small>optional</small></label><textarea id="notes" rows="2" placeholder="e.g. Paid via Easypaisa — thank you!"></textarea></div>
+          <div class="field full"><label for="terms">Terms &amp; conditions <small>optional</small></label><textarea id="terms" rows="2" placeholder="One rule per line"></textarea></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= PREVIEW ================= -->
+    <div class="preview-panel">
+      <div class="preview-toolbar">
+        <span class="label"><i></i> Live preview</span>
+        <div class="spacer"></div>
+        <div class="btns">
+          <button class="btn ghost small" type="button" id="copyBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copy text
+          </button>
+          <button class="btn primary small" type="button" id="printBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
+            Print / Save PDF
+          </button>
+        </div>
+      </div>
+
+      <div class="paper-shell">
+        <article class="paper accent-blue" id="paper" aria-label="Gym fee receipt preview">
+          <div class="p-top">
+            <div class="p-brand">
+              <div class="p-logo" id="pLogo">PH</div>
+              <div>
+                <h2 class="p-gymname" id="pGymName">PowerHouse Fitness</h2>
+                <div class="p-tagline" id="pTagline">Train hard. Stay consistent.</div>
+                <div class="p-contact" id="pContact"></div>
+              </div>
+            </div>
+            <div class="p-title">
+              <span class="kind">Fee Receipt</span>
+              <span class="p-status paid" id="pStatus">PAID</span>
+            </div>
+          </div>
+
+          <div class="p-meta">
+            <div><small>Receipt No.</small><strong id="pReceiptNo">GS-0001</strong></div>
+            <div><small>Issue date</small><strong id="pIssueDate">—</strong></div>
+            <div><small>Next due</small><strong id="pDueDate">—</strong></div>
+            <div><small>Payment</small><strong id="pMethod">Cash</strong></div>
+          </div>
+
+          <div class="p-parties">
+            <div class="p-box">
+              <h4>Billed to</h4>
+              <div class="name" id="pMemberName">Ali Raza</div>
+              <div class="sub" id="pMemberMeta"></div>
+            </div>
+            <div class="p-box">
+              <h4>Membership</h4>
+              <div class="rows" id="pPlanRows"></div>
+            </div>
+          </div>
+
+          <table class="p-items">
+            <thead><tr><th>Description</th><th class="num">Amount</th></tr></thead>
+            <tbody id="pItems"></tbody>
+          </table>
+
+          <div class="p-totals-wrap">
+            <div class="p-words">
+              <small>Amount in words</small>
+              <span id="pWords">—</span>
+            </div>
+            <div class="p-totals">
+              <div class="p-trow"><span>Subtotal</span><strong id="pSubtotal">—</strong></div>
+              <div class="p-trow discount" id="pDiscountRow"><span>Discount</span><strong id="pDiscount">—</strong></div>
+              <div class="p-trow grand"><span>Total payable</span><strong id="pTotal">—</strong></div>
+              <div class="p-trow"><span>Amount paid</span><strong id="pPaid">—</strong></div>
+              <div class="p-trow balance" id="pBalanceRow"><span>Balance due</span><strong id="pBalance">—</strong></div>
+            </div>
+          </div>
+
+          <div class="p-bottom">
+            <div class="p-notes" id="pNotesWrap">
+              <small>Note</small>
+              <p id="pNotes"></p>
+            </div>
+            <div class="p-sign">
+              <div class="line"></div>
+              <span>Authorised signature</span>
+            </div>
+          </div>
+
+          <div class="p-terms" id="pTerms"></div>
+
+          <div class="p-footer">
+            <span>Thank you for training with us!</span>
+            <span class="credit">Generated with <strong>GymSlip</strong> — free tool by <strong>Sarfarazahmad</strong></span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="info wrap" id="how">
+    <div class="steps3">
+      <div class="stepcard">
+        <div class="num">1</div>
+        <h3>Fill in the details</h3>
+        <p>Gym name, member, plan, fee and amount paid. Start from the sample data or clear everything and type your own. The receipt updates live as you type.</p>
+      </div>
+      <div class="stepcard">
+        <div class="num">2</div>
+        <h3>Print or save as PDF</h3>
+        <p>Click <strong>Print / Save PDF</strong>. In the print dialog choose your printer for a paper receipt, or pick <strong>Save as PDF</strong> to send it on WhatsApp or email.</p>
+      </div>
+      <div class="stepcard">
+        <div class="num">3</div>
+        <h3>Stay private — nothing is uploaded</h3>
+        <p>Every calculation happens inside your browser. No account, no server, no database — member details never leave this device. Works even without internet.</p>
+      </div>
+    </div>
+
+    <div class="tips" id="tips">
+      <div class="tipbox">
+        <h3>Built for real gyms</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Auto calculation of subtotal, discount, paid amount and remaining balance</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Amount written in words automatically (lakh, crore style numbering)</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Paid / Partially paid / Unpaid status stamped clearly on the slip</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Admission fee, personal training and other charges supported</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Clean A4 layout that also looks great on a phone screen</li>
+        </ul>
+      </div>
+      <div class="tipbox">
+        <h3>Using it in your gym?</h3>
+        <p>Save this page to your phone's home screen or keep it open at the reception desk. Each new member gets a new receipt number — just change the number, name and amount.</p>
+        <p>Want your own logo, custom wording, monthly fee tracking or a full gym management system? We build custom software too.</p>
+        <a class="btn dark" href="https://github.com/sarfaraz-ahmad-sa" target="_blank" rel="noopener">Built by Sarfarazahmad — get in touch ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <div class="brandline">
+        <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-2.4-1.6L13.2 21 12 19.6 10.8 21 8.4 19.4 6 21z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span>
+        GymSlip — free gym receipt generator
+      </div>
+      <div>
+        <a href="https://github.com/sarfaraz-ahmad-sa/gymslip" target="_blank" rel="noopener">Source on GitHub</a> · <a href="https://github.com/sarfaraz-ahmad-sa" target="_blank" rel="noopener">Sarfarazahmad</a>
+      </div>
+    </div>
+    <div class="small">
+      <strong>© 2026 Sarfarazahmad.</strong> Free and open source under the MIT licence. Created as a free tool for gyms and fitness studios — no signup, no tracking, no data leaves your browser.
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var TEXT_IDS = ['gymName','gymPhone','gymEmail','gymAddress','gymTagline','gymReg','currency','receiptNo','issueDate','dueDate','paymentStatus','paymentMethod','memberName','memberId','memberPhone','memberPlan','trainerName','joinDate','period','feeAmount','discountAmount','admissionFee','ptFee','otherLabel','otherAmount','amountPaid','notes','terms'];
+  var SAMPLE = {
+    gymName: 'PowerHouse Fitness',
+    gymPhone: '+92 300 1234567',
+    gymEmail: 'hello@powerhouse.pk',
+    gymAddress: 'Shop 4, Main Boulevard, Gulberg, Lahore',
+    gymTagline: 'Train hard. Stay consistent.',
+    gymReg: 'NTN 1234567-8',
+    currency: 'Rs',
+    receiptNo: 'GS-0001',
+    issueDate: '2026-12-24',
+    dueDate: '2027-01-23',
+    paymentStatus: 'paid',
+    paymentMethod: 'Cash',
+    memberName: 'Ali Raza',
+    memberId: 'M-014',
+    memberPhone: '+92 300 7654321',
+    memberPlan: 'Monthly',
+    trainerName: 'Bilal Ahmed',
+    joinDate: '2026-03-10',
+    period: '24 Dec 2026 – 23 Jan 2027',
+    feeAmount: '5000',
+    discountAmount: '500',
+    admissionFee: '1500',
+    ptFee: '',
+    otherLabel: '',
+    otherAmount: '',
+    amountPaid: '6000',
+    notes: 'Paid via Cash — welcome back, Ali!',
+    terms: 'Fees once paid are non-refundable.\nMembership freezes are allowed once per month with 2 days notice.\nPlease bring this receipt when renewing.'
+  };
+
+  var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+  function val(id) { var el = $(id); return el ? (el.value || '').trim() : ''; }
+  function num(id) { var n = parseFloat(val(id)); return isFinite(n) && n > 0 ? n : 0; }
+  function escapeHTML(s) { return String(s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+  function formatDate(iso) {
+    if (!iso) { return ''; }
+    var parts = iso.split('-');
+    if (parts.length !== 3) { return iso; }
+    var m = parseInt(parts[1], 10), d = parseInt(parts[2], 10), y = parts[0];
+    if (!m || !d || m < 1 || m > 12) { return iso; }
+    return d + ' ' + MONTHS[m - 1] + ' ' + y;
+  }
+  function symbol() { return val('currency') || 'Rs'; }
+  function money(n) {
+    var v = Math.round((Number(n) || 0) * 100) / 100;
+    return symbol() + ' ' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  function initials(name) {
+    var clean = (name || '').trim();
+    if (!clean) { return 'GF'; }
+    var words = clean.split(/\s+/).filter(Boolean);
+    if (words.length === 1) { return words[0].slice(0, 2).toUpperCase(); }
+    return (words[0][0] + words[1][0]).toUpperCase();
+  }
+  function numberToWords(value) {
+    var n = Math.floor(Math.abs(Number(value) || 0));
+    if (n === 0) { return 'Zero'; }
+    var ones = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen'];
+    var tens = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
+    function two(x) { return x < 20 ? ones[x] : tens[Math.floor(x / 10)] + (x % 10 ? ' ' + ones[x % 10] : ''); }
+    function three(x) { var h = Math.floor(x / 100), r = x % 100; return (h ? ones[h] + ' Hundred' + (r ? ' ' : '') : '') + (r ? two(r) : ''); }
+    var out = '';
+    var crore = Math.floor(n / 10000000); n %= 10000000;
+    var lakh = Math.floor(n / 100000); n %= 100000;
+    var thousand = Math.floor(n / 1000); n %= 1000;
+    if (crore) { out += three(crore) + ' Crore '; }
+    if (lakh) { out += three(lakh) + ' Lakh '; }
+    if (thousand) { out += three(thousand) + ' Thousand '; }
+    if (n) { out += three(n); }
+    return out.trim();
+  }
+  function wordsFor(n) {
+    var sym = symbol();
+    var map = { 'Rs': 'Rupees', 'PKR': 'Rupees', '₹': 'Rupees', 'INR': 'Rupees', '$': 'Dollars', 'USD': 'Dollars', 'AED': 'Dirhams', 'SAR': 'Riyals' };
+    var cur = map[sym] || '';
+    var whole = Math.floor(Math.abs(Number(n) || 0));
+    var paisa = Math.round((Math.abs(Number(n) || 0) - whole) * 100);
+    var text = (cur ? cur + ' ' : '') + numberToWords(whole);
+    if (paisa) { text += ' and ' + numberToWords(paisa) + ' Paisa'; }
+    return text + ' Only';
+  }
+
+  function render() {
+    var cur = symbol();
+    var gymName = val('gymName') || 'Your Gym Name';
+    $('pLogo').textContent = initials(val('gymName'));
+    $('pGymName').textContent = gymName;
+
+    var tagline = val('gymTagline');
+    $('pTagline').textContent = tagline;
+    $('pTagline').style.display = tagline ? '' : 'none';
+
+    var contactParts = [];
+    if (val('gymPhone')) { contactParts.push('<span>' + escapeHTML(val('gymPhone')) + '</span>'); }
+    if (val('gymEmail')) { contactParts.push('<span>' + escapeHTML(val('gymEmail')) + '</span>'); }
+    var addressLine = [val('gymAddress'), val('gymReg') ? 'Reg: ' + val('gymReg') : ''].filter(Boolean).map(escapeHTML).join(' · ');
+    if (addressLine) { contactParts.push('<span>' + addressLine + '</span>'); }
+    $('pContact').innerHTML = contactParts.join('<span class="sep">•</span>');
+
+    $('pReceiptNo').textContent = val('receiptNo') || '—';
+    $('pIssueDate').textContent = formatDate(val('issueDate')) || '—';
+    $('pDueDate').textContent = formatDate(val('dueDate')) || '—';
+    $('pMethod').textContent = val('paymentMethod') || '—';
+
+    $('pMemberName').textContent = val('memberName') || 'Member name';
+    var metaParts = [];
+    if (val('memberId')) { metaParts.push('ID: ' + escapeHTML(val('memberId'))); }
+    if (val('memberPhone')) { metaParts.push(escapeHTML(val('memberPhone'))); }
+    $('pMemberMeta').innerHTML = metaParts.join(' &nbsp;·&nbsp; ');
+    $('pMemberMeta').style.display = metaParts.length ? '' : 'none';
+
+    var rows = [];
+    function row(label, v) { if (v) { rows.push('<div class="row"><span>' + escapeHTML(label) + '</span><strong>' + escapeHTML(v) + '</strong></div>'); } }
+    row('Plan', val('memberPlan'));
+    row('Period', val('period'));
+    row('Trainer', val('trainerName'));
+    row('Member since', formatDate(val('joinDate')));
+    if (!rows.length) { rows.push('<div class="row"><span>Plan</span><strong>—</strong></div>'); }
+    $('pPlanRows').innerHTML = rows.join('');
+
+    var fee = num('feeAmount');
+    var admission = num('admissionFee');
+    var pt = num('ptFee');
+    var other = num('otherAmount');
+    var discount = Math.min(num('discountAmount'), fee + admission + pt + other);
+    var subtotal = fee + admission + pt + other;
+    var total = Math.max(0, subtotal - discount);
+    var paidRaw = val('amountPaid');
+    var paid = paidRaw === '' ? total : Math.max(0, parseFloat(paidRaw) || 0);
+    var balance = Math.max(0, total - paid);
+    var status = val('paymentStatus');
+    if (status === 'paid' && balance > 0.004) { status = 'partial'; }
+    if (status !== 'unpaid' && status !== 'partial' && balance <= 0.004) { status = 'paid'; }
+    if (status === 'partial' && balance <= 0.004) { status = 'paid'; }
+    if (status === 'unpaid' && paid > 0) { status = 'partial'; }
+
+    var items = [];
+    items.push({ desc: (val('memberPlan') ? val('memberPlan') + ' membership fee' : 'Membership fee'), amount: fee });
+    if (admission > 0) { items.push({ desc: 'Admission / joining fee', amount: admission }); }
+    if (pt > 0) { items.push({ desc: 'Personal training', amount: pt }); }
+    if (other > 0) { items.push({ desc: val('otherLabel') || 'Other charges', amount: other }); }
+    $('pItems').innerHTML = items.map(function (it) {
+      return '<tr><td class="desc">' + escapeHTML(it.desc) + '</td><td class="num">' + money(it.amount) + '</td></tr>';
+    }).join('');
+
+    $('pSubtotal').textContent = money(subtotal);
+    $('pDiscountRow').style.display = discount > 0 ? '' : 'none';
+    $('pDiscount').textContent = '− ' + money(discount);
+    $('pTotal').textContent = money(total);
+    $('pPaid').textContent = money(paid);
+    $('pBalance').textContent = money(balance);
+    var balRow = $('pBalanceRow');
+    balRow.className = 'p-trow balance ' + (balance > 0.004 ? 'due' : 'clear');
+    $('pWords').textContent = wordsFor(total);
+
+    var statusEl = $('pStatus');
+    statusEl.className = 'p-status ' + status;
+    statusEl.textContent = status === 'paid' ? 'PAID' : (status === 'partial' ? 'PARTIALLY PAID' : 'UNPAID');
+
+    var notes = val('notes');
+    $('pNotesWrap').style.display = notes ? '' : 'none';
+    $('pNotes').textContent = notes;
+
+    var terms = val('terms');
+    $('pTerms').style.display = terms ? '' : 'none';
+    $('pTerms').innerHTML = terms ? '<strong>Terms &amp; conditions:</strong><br>' + escapeHTML(terms) : '';
+  }
+
+  function setData(data) {
+    TEXT_IDS.forEach(function (id) {
+      var el = $(id);
+      if (!el) { return; }
+      if (Object.prototype.hasOwnProperty.call(data, id)) { el.value = data[id]; }
+    });
+    render();
+  }
+
+  function todayISO() {
+    var d = new Date();
+    var m = String(d.getMonth() + 1).padStart(2, '0');
+    var day = String(d.getDate()).padStart(2, '0');
+    return d.getFullYear() + '-' + m + '-' + day;
+  }
+  function addDaysISO(iso, days) {
+    var d = new Date(iso + 'T00:00:00');
+    if (isNaN(d.getTime())) { return ''; }
+    d.setDate(d.getDate() + days);
+    var m = String(d.getMonth() + 1).padStart(2, '0');
+    var day = String(d.getDate()).padStart(2, '0');
+    return d.getFullYear() + '-' + m + '-' + day;
+  }
+
+  // live binding
+  TEXT_IDS.forEach(function (id) {
+    var el = $(id);
+    if (!el) { return; }
+    el.addEventListener('input', render);
+    el.addEventListener('change', render);
+  });
+
+  $('sampleBtn').addEventListener('click', function () { setData(SAMPLE); showToast('Sample data loaded'); });
+  $('clearBtn').addEventListener('click', function () {
+    var blank = {};
+    TEXT_IDS.forEach(function (id) { blank[id] = ''; });
+    blank.currency = 'Rs';
+    blank.paymentStatus = 'unpaid';
+    blank.paymentMethod = 'Cash';
+    blank.issueDate = todayISO();
+    blank.dueDate = addDaysISO(blank.issueDate, 30);
+    blank.receiptNo = 'GS-0001';
+    blank.feeAmount = '';
+    blank.terms = 'Fees once paid are non-refundable.';
+    setData(blank);
+    showToast('Form cleared — ready for a new receipt');
+  });
+
+  function printReceipt() { window.print(); }
+  $('printBtn').addEventListener('click', printReceipt);
+  $('ctaPrint').addEventListener('click', printReceipt);
+
+  var toastTimer = null;
+  function showToast(msg) {
+    var t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2200);
+  }
+
+  $('copyBtn').addEventListener('click', function () {
+    var fee = num('feeAmount'), admission = num('admissionFee'), pt = num('ptFee'), other = num('otherAmount');
+    var discount = Math.min(num('discountAmount'), fee + admission + pt + other);
+    var total = Math.max(0, fee + admission + pt + other - discount);
+    var paidRaw = val('amountPaid');
+    var paid = paidRaw === '' ? total : Math.max(0, parseFloat(paidRaw) || 0);
+    var bal = Math.max(0, total - paid);
+    var lines = [
+      (val('gymName') || 'Gym') + ' — Fee Receipt',
+      'Receipt No: ' + (val('receiptNo') || '—'),
+      'Date: ' + (formatDate(val('issueDate')) || '—'),
+      'Member: ' + (val('memberName') || '—') + (val('memberId') ? ' (' + val('memberId') + ')' : ''),
+      'Plan: ' + (val('memberPlan') || '—'),
+      'Total payable: ' + money(total),
+      'Amount paid: ' + money(paid),
+      'Balance due: ' + money(bal),
+      'Thank you for training with us!'
+    ];
+    var text = lines.join('\n');
+    var done = function () { showToast('Receipt summary copied'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else { fallback(); }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { showToast('Could not copy — please select the text manually'); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  // start with the sample filled in so the tool looks alive immediately
+  setData(SAMPLE);
+})();
+</script>
+</body>
+</html>
